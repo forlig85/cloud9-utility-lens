@@ -5,6 +5,7 @@
 Utility Lens turns GRID's VALORANT ability supplement into a scouting board a coach can actually read: *which utility, from which agent, lands in which place — on which map and side — and is it a scripted freezetime setup or a reactive mid-round tool?*
 
 Live demo: **https://forlig85.github.io/cloud9-utility-lens/**
+(served from the `gh-pages` branch — `scripts/publish_pages.sh` mirrors `main` there after a change)
 
 ![Utility Lens heatmap](docs/evidence/screenshot-heatmap.png)
 
