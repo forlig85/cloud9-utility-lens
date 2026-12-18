@@ -36,7 +36,13 @@ The first pass produced 63 findings across three files. The ones that mattered a
 | `Font property font-family does not have generic default` ×7 | `styles.css` | `var(--mono, ui-monospace, monospace)` fallback |
 | `Cannot resolve file 'insights-data.js'` | `index.html` | caught a real bug: the payload had moved to `data/` and the script tag still pointed at the old path — the page would have loaded empty |
 
-`docs/evidence/pycharm-inspection-before-fixes.txt` and `...-after-fixes.txt` are the raw reports. A second pass was also used to verify the fix: the missing-return, trivial-`if`, unused-symbol, float-px and unresolved-script findings are gone from the "after" report.
+The first pass is `docs/evidence/pycharm-inspection-before-fixes.txt` (original `web/` layout).
+A second pass (`...-after-fixes.txt`) was run after the CSS/JS cleanup: the float-pixel, trivial-`if`
+and unused-symbol findings are gone from it, and it surfaced the two items above, which were fixed
+right after. A third confirming pass could not run — the build host killed the JVM on memory
+(a 4 GB container with a 2 GB data-segment cap). Those two fixes are instead verified by `ast.parse`,
+a pipeline rerun (`--teams Cloud9 --limit 3` → 3 series, 5,616 casts, exit 0) and the deployed page
+loading its data. `docs/evidence/README.md` has the detail.
 
 Findings that were deliberately **not** changed (documented rather than "fixed"):
 
@@ -46,7 +52,9 @@ Findings that were deliberately **not** changed (documented rather than "fixed")
 
 ## 2. JetBrains AI Ultimate (AI coding agents)
 
-AI Ultimate (35 AI credits/month, includes Junie, Claude Agent, Codex and Gemini through JetBrains Air) is active on the same account. What the AI side actually did on this project is written up in `AI_SHOWCASE.md`: the data-model exploration (finding which GRID event carries round start times and sides), the first pipeline and dashboard draft, and the refactor pass that applied the PyCharm inspection findings above. The human decision points — category choice, which slices to expose, how to phrase a "scouting cue" so it does not overclaim — were made by the author and are why the cue list is labelled *heuristic*.
+AI Ultimate (35 AI credits/month, includes Junie, Claude Agent, Codex and Gemini through JetBrains Air) is active on the same account — redeemed after the All Products Pack code, as the rules require an IDE licence first.
+
+**Not used in this build, and not claimed:** the JetBrains AI agents. Air CLI could not complete its login here (see below), so Junie / Claude Agent / Codex were unavailable in this environment. The AI that wrote the code was an external assistant agent working the build host; what it did, and where it was overruled, is in `AI_SHOWCASE.md`.
 
 ## 3. JetBrains Air CLI
 

@@ -2,7 +2,9 @@
 
 *Bonus category: Best AI-Powered Workflow Story.*
 
-Utility Lens was built in a single session by one developer directing AI coding agents inside **JetBrains PyCharm**, on an **AI Ultimate** subscription (Junie / Claude Agent / Codex routed through JetBrains Air's proxy). The interesting part is not "an AI wrote code". It is where the agent was trusted, where it was not, and how the IDE's own static analysis was used as the referee.
+Utility Lens was built in one session by a developer directing an AI coding agent (his own assistant, Pickle) that worked a Linux build host, with **JetBrains PyCharm 2026.3.2** on an **AI Ultimate** licence as the project IDE and static-analysis referee.
+
+To be precise about what "AI-powered" means here: the JetBrains AI agents themselves (Junie, Claude Agent, Codex through JetBrains Air) were **not** used — Air CLI could not finish its OAuth login on a headless host, and that is reported as-is in `docs/TOOLING.md` rather than papered over. The AI that wrote code was an external agent; PyCharm was where the result was indexed and inspected. The interesting part is not "an AI wrote code". It is where the agent was trusted, where it was not, and how the IDE's own analysis was used as the referee.
 
 ## 1. Reading a 1.4 GB dataset without downloading it
 
@@ -46,6 +48,7 @@ All were fixed, the project was re-indexed, and the inspection was re-run. `docs
 * 4,085 pre-computed heatmap slices; 830 KB of aggregate JSON; static site, no build step, no CDN, no external font.
 * One Python dependency (`zstandard`, only below Python 3.14).
 * PyCharm indexed 332 files and produced two inspection reports; every actionable finding was closed before submission.
+* JetBrains AI Ultimate licence redeemed (2 months, no payment method) but the JetBrains AI agents were not exercised — no claim is made that they were.
 
 ## 7. What a next agent session would do
 
