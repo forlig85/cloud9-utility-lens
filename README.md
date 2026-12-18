@@ -99,6 +99,6 @@ AI_SHOWCASE.md                   how the project was built with AI agents
 
 The GRID feeds and ability supplements are © GRID eSports GmbH and Riot Games, Inc., licensed **only** for building this hackathon project and **not** redistributable. This repository ships aggregates and screenshots only. The GRID starter repository must stay outside this project (`.gitignore` covers the common accidents: `*.zst`, `*.jsonl`, `stl-hackathon-2026-grid-starter/`, `*.parquet`, `*.sqlite`, `*.duckdb`). Small excerpts in screenshots are for demonstrating the project to judges.
 
-Code in this repository: MIT (see `LICENSE`).
+Code in this repository: MIT (see `LICENSE`). The data licence notice that comes with it is in `NOTICE`.
 
 VALORANT and League of Legends are trademarks of Riot Games, Inc. This project is not endorsed by Riot Games, Cloud9 or GRID.
