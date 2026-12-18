@@ -1,0 +1,135 @@
+Style (Proofreading)
+  Identifies and highlights issues with writing style in your text. To view and update your current writing style settings, go to
+  Settings | Editor | Natural Languages | Grammar and Style.
+  Inspection ID: GrazieStyle
+
+  ./index.html:177                                            [STYLE_SUGGESTION] American English uses '-iz-' in suffixes
+  ./README.md:61                                              [STYLE_SUGGESTION] American English uses '-iz-' in suffixes
+  ./README.md:97                                              [STYLE_SUGGESTION] American English uses 'license'
+  ./docs/evidence/pycharm-inspection-before-fixes.txt:32      [STYLE_SUGGESTION] Long sentences (112 words here) are harder to read, according to the research; consider splitting
+  ./docs/evidence/pycharm-inspection-before-fixes.txt:47      [STYLE_SUGGESTION] Long sentences (84 words here) are harder to read, according to the research; consider splitting
+  ./docs/evidence/pycharm-inspection-before-fixes.txt:95      [STYLE_SUGGESTION] Long sentences (74 words here) are harder to read, according to the research; consider splitting
+  ./docs/evidence/pycharm-inspection-before-fixes.txt:111     [STYLE_SUGGESTION] Long sentences (77 words here) are harder to read, according to the research; consider splitting
+  ./docs/evidence/pycharm-inspection-before-fixes.txt:153     [STYLE_SUGGESTION] Long sentences (126 words here) are harder to read, according to the research; consider splitting
+
+Invalid type selector (CSS | Invalid elements)
+  Reports a CSS type selector that matches an unknown HTML element.
+  Inspection ID: CssInvalidHtmlTagReference
+
+  ./app.js:589     [WARNING] Selector matches unknown element width
+  ./app.js:629     [WARNING] Selector matches unknown element width
+
+Unresolved file in a link (HTML)
+  Reports an unresolved file in a link.
+  Inspection ID: HtmlUnknownTarget
+
+  ./index.html:208     [WARNING] Cannot resolve file 'insights-data.js'
+
+Inconsistent return statements (Python | Control flow issues)
+
+  ./scripts/build_insights.py:93     [WEAK WARNING] Missing return statement on some paths
+
+Missing generic font family name (CSS | Probable bugs)
+  Verifies that the font-family property
+  contains a generic font family name as a fallback alternative.
+  Generic font family names are: serif, sans-serif, cursive, fantasy,
+  and monospace.
+  Inspection ID: CssNoGenericFontName
+
+  ./styles.css:189     [WARNING] Font property font-family does not have generic default
+  ./styles.css:218     [WARNING] Font property font-family does not have generic default
+  ./styles.css:273     [WARNING] Font property font-family does not have generic default
+  ./styles.css:274     [WARNING] Font property font-family does not have generic default
+  ./styles.css:295     [WARNING] Font property font-family does not have generic default
+  ./styles.css:308     [WARNING] Font property font-family does not have generic default
+  ./styles.css:316     [WARNING] Font property font-family does not have generic default
+
+Signature mismatch (JavaScript and TypeScript | General)
+  Reports a JavaScript call expression where the arguments do not match the signature of the referenced function, including the types of arguments and their number.
+  Also, reports if the overloading function doesn't match the overloaded one in terms of parameters and return types.
+  TypeScript code is ignored.
+  Inspection ID: JSCheckFunctionSignatures
+
+  ./app.js:25     [WEAK WARNING] Invalid number of arguments, expected 0
+
+Invalid pseudo-selector (CSS | Invalid elements)
+  Reports an incorrect CSS pseudo-class
+  pseudo-element.
+  Inspection ID: CssInvalidPseudoSelector
+
+  ./app.js:589     [ERROR] Unknown pseudo selector 'EXTERNAL_FRAGMENT'
+  ./app.js:629     [ERROR] Unknown pseudo selector 'EXTERNAL_FRAGMENT'
+
+Unresolved reference (JavaScript and TypeScript | General)
+  Reports an unresolved reference in JavaScript code.
+  Inspection ID: JSUnresolvedReference
+
+  ./app.js:6       [WEAK WARNING] Unresolved variable UTILITY_LENS_DATA
+  ./app.js:107     [WEAK WARNING] Unresolved variable games
+  ./app.js:107     [WEAK WARNING] Unresolved variable games
+  ./app.js:117     [WEAK WARNING] Unresolved variable casts
+  ./app.js:118     [WEAK WARNING] Unresolved variable casts
+  ./app.js:144     [WEAK WARNING] Unresolved variable games
+  ./app.js:581     [WEAK WARNING] Unresolved variable picks
+  ./app.js:581     [WEAK WARNING] Unresolved variable picks
+  ./app.js:638     [WEAK WARNING] Unresolved variable games
+
+Unresolved file references (Markdown)
+  Reports unresolved file references in Markdown files.
+  Inspection ID: MarkdownUnresolvedFileReference
+
+  ./README.md:9      [WARNING] Cannot resolve file 'screenshot-heatmap.png'
+  ./README.md:81     [WARNING] Cannot resolve file 'TOOLING.md'
+
+JQuery selector can be optimized (JavaScript and TypeScript | General)
+  Reports a duplicated jQuery selector that can be cached or a usage of an attribute or a pseudo-selector (optional).
+  Inspection ID: JSJQueryEfficiency
+
+  ./app.js:121     [WARNING] Duplicated jQuery selector
+  ./app.js:124     [WARNING] Duplicated jQuery selector
+  ./app.js:135     [WARNING] Duplicated jQuery selector
+  ./app.js:138     [WARNING] Duplicated jQuery selector
+  ./app.js:144     [WARNING] Duplicated jQuery selector
+  ./app.js:151     [WARNING] Duplicated jQuery selector
+  ./app.js:156     [WARNING] Duplicated jQuery selector
+  ./app.js:160     [WARNING] Duplicated jQuery selector
+  ./app.js:476     [WARNING] Duplicated jQuery selector
+  ./app.js:638     [WARNING] Duplicated jQuery selector
+  ./app.js:639     [WARNING] Duplicated jQuery selector
+
+Grammar (Proofreading)
+  Reports grammar mistakes in your text. You can configure the inspection in
+  Settings | Editor | Natural Languages | Grammar and Style.
+  Inspection ID: GrazieInspection
+
+  ./scripts/build_insights.py:16                             [GRAMMAR_ERROR] Did you mean the programming language?
+  ./docs/evidence/pycharm-inspection-before-fixes.txt:19     [GRAMMAR_ERROR] This word is normally spelled as one.
+  ./docs/evidence/pycharm-inspection-before-fixes.txt:20     [GRAMMAR_ERROR] This word is normally spelled as one.
+
+Duplicated code fragment (General)
+
+  ./app.js:265     [WEAK WARNING] Duplicate code: lines 265-266
+  ./app.js:273     [WEAK WARNING] Duplicate code: lines 273-274
+
+Unused selector (CSS)
+  Reports a CSS class or an element IDs that appears in selectors but is not used in HTML.
+  Note that complete inspection results are available only when running it via Code | Inspect Code or
+  Code | Analyze Code | Run Inspection by Name.
+  Due to performance reasons, style sheet files are not inspected on the fly.
+  Inspection ID: CssUnusedSymbol
+
+  ./styles.css:170     [WARNING] Selector insight-pill is never used
+  ./styles.css:180     [WARNING] Selector insight-pill is never used
+  ./styles.css:180     [WARNING] Selector warn is never used
+  ./styles.css:182     [WARNING] Selector insight-pill is never used
+  ./styles.css:182     [WARNING] Selector dim is never used
+  ./styles.css:198     [WARNING] Selector low is never used
+  ./styles.css:263     [WARNING] Selector hotspot-item is never used
+  ./styles.css:273     [WARNING] Selector rank is never used
+  ./styles.css:274     [WARNING] Selector coord is never used
+  ./styles.css:275     [WARNING] Selector sub is never used
+  ./styles.css:276     [WARNING] Selector pct is never used
+  ./styles.css:298     [WARNING] Selector accent is never used
+  ./styles.css:303     [WARNING] Selector sig-card is never used
+  ./styles.css:305     [WARNING] Selector sig-meta is never used
+

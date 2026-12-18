@@ -1,0 +1,154 @@
+Style (Proofreading)
+  Identifies and highlights issues with writing style in your text. To view and update your current writing style settings, go to
+  Settings | Editor | Natural Languages | Grammar and Style.
+  Inspection ID: GrazieStyle
+
+  ./web/index.html:177     [STYLE_SUGGESTION] American English uses '-iz-' in suffixes
+
+Invalid type selector (CSS | Invalid elements)
+  Reports a CSS type selector that matches an unknown HTML element.
+  Inspection ID: CssInvalidHtmlTagReference
+
+  ./web/app.js:580     [WARNING] Selector matches unknown element width
+  ./web/app.js:626     [WARNING] Selector matches unknown element width
+
+Inconsistent return statements (Python | Control flow issues)
+
+  ./scripts/build_insights.py:93     [WEAK WARNING] Missing return statement on some paths
+
+Non-integer length in pixels (CSS | Probable bugs)
+  Reports a non-integer length in pixels.
+  Example:
+  width: 3.14px
+  Inspection ID: CssNonIntegerLengthInPixels
+
+  ./web/styles.css:68      [WEAK WARNING] Float px values may render differently on different browsers
+  ./web/styles.css:139     [WEAK WARNING] Float px values may render differently on different browsers
+  ./web/styles.css:148     [WEAK WARNING] Float px values may render differently on different browsers
+  ./web/styles.css:174     [WEAK WARNING] Float px values may render differently on different browsers
+  ./web/styles.css:275     [WEAK WARNING] Float px values may render differently on different browsers
+  ./web/styles.css:288     [WEAK WARNING] Float px values may render differently on different browsers
+  ./web/styles.css:302     [WEAK WARNING] Float px values may render differently on different browsers
+  ./web/styles.css:314     [WEAK WARNING] Float px values may render differently on different browsers
+
+Missing generic font family name (CSS | Probable bugs)
+  Verifies that the font-family property
+  contains a generic font family name as a fallback alternative.
+  Generic font family names are: serif, sans-serif, cursive, fantasy,
+  and monospace.
+  Inspection ID: CssNoGenericFontName
+
+  ./web/styles.css:188     [WARNING] Font property font-family does not have generic default
+  ./web/styles.css:217     [WARNING] Font property font-family does not have generic default
+  ./web/styles.css:269     [WARNING] Font property font-family does not have generic default
+  ./web/styles.css:270     [WARNING] Font property font-family does not have generic default
+  ./web/styles.css:291     [WARNING] Font property font-family does not have generic default
+  ./web/styles.css:304     [WARNING] Font property font-family does not have generic default
+  ./web/styles.css:312     [WARNING] Font property font-family does not have generic default
+
+Redundant 'if' statement (JavaScript and TypeScript | Control flow issues)
+  Reports an if statement that
+  can be simplified to a single assignment or
+  a return statement.  Example:
+  if(foo())
+  {
+  return true;
+  }
+  else
+  {
+  return false;
+  }
+  After applying the quick-fix the code looks as follows:
+  return foo();
+  Inspection ID: TrivialIfJS
+
+  ./web/app.js:38     [WARNING] <code>if</code> statement can be simplified
+
+Signature mismatch (JavaScript and TypeScript | General)
+  Reports a JavaScript call expression where the arguments do not match the signature of the referenced function, including the types of arguments and their number.
+  Also, reports if the overloading function doesn't match the overloaded one in terms of parameters and return types.
+  TypeScript code is ignored.
+  Inspection ID: JSCheckFunctionSignatures
+
+  ./web/app.js:25     [WEAK WARNING] Invalid number of arguments, expected 0
+
+Invalid pseudo-selector (CSS | Invalid elements)
+  Reports an incorrect CSS pseudo-class
+  pseudo-element.
+  Inspection ID: CssInvalidPseudoSelector
+
+  ./web/app.js:580     [ERROR] Unknown pseudo selector 'EXTERNAL_FRAGMENT'
+  ./web/app.js:626     [ERROR] Unknown pseudo selector 'EXTERNAL_FRAGMENT'
+
+Unresolved reference (JavaScript and TypeScript | General)
+  Reports an unresolved reference in JavaScript code.
+  Inspection ID: JSUnresolvedReference
+
+  ./web/app.js:6       [WEAK WARNING] Unresolved variable UTILITY_LENS_DATA
+  ./web/app.js:106     [WEAK WARNING] Unresolved variable games
+  ./web/app.js:106     [WEAK WARNING] Unresolved variable games
+  ./web/app.js:116     [WEAK WARNING] Unresolved variable casts
+  ./web/app.js:117     [WEAK WARNING] Unresolved variable casts
+  ./web/app.js:143     [WEAK WARNING] Unresolved variable games
+  ./web/app.js:572     [WEAK WARNING] Unresolved variable picks
+  ./web/app.js:572     [WEAK WARNING] Unresolved variable picks
+  ./web/app.js:635     [WEAK WARNING] Unresolved variable games
+
+JQuery selector can be optimized (JavaScript and TypeScript | General)
+  Reports a duplicated jQuery selector that can be cached or a usage of an attribute or a pseudo-selector (optional).
+  Inspection ID: JSJQueryEfficiency
+
+  ./web/app.js:120     [WARNING] Duplicated jQuery selector
+  ./web/app.js:123     [WARNING] Duplicated jQuery selector
+  ./web/app.js:134     [WARNING] Duplicated jQuery selector
+  ./web/app.js:137     [WARNING] Duplicated jQuery selector
+  ./web/app.js:143     [WARNING] Duplicated jQuery selector
+  ./web/app.js:150     [WARNING] Duplicated jQuery selector
+  ./web/app.js:155     [WARNING] Duplicated jQuery selector
+  ./web/app.js:159     [WARNING] Duplicated jQuery selector
+  ./web/app.js:468     [WARNING] Duplicated jQuery selector
+  ./web/app.js:635     [WARNING] Duplicated jQuery selector
+  ./web/app.js:636     [WARNING] Duplicated jQuery selector
+
+Grammar (Proofreading)
+  Reports grammar mistakes in your text. You can configure the inspection in
+  Settings | Editor | Natural Languages | Grammar and Style.
+  Inspection ID: GrazieInspection
+
+  ./scripts/build_insights.py:16     [GRAMMAR_ERROR] Did you mean the programming language?
+
+Unused local symbol (JavaScript and TypeScript | Unused symbols)
+  Reports an unused locally accessible parameter, local variable, function, class, or private member declaration.
+  Inspection ID: JSUnusedLocalSymbols
+
+  ./web/app.js:588     [WARNING] Unused constant players
+  ./web/app.js:592     [WARNING] Unused parameter player
+  ./web/app.js:592     [WARNING] Unused parameter games
+
+Duplicated code fragment (General)
+
+  ./web/app.js:257     [WEAK WARNING] Duplicate code: lines 257-258
+  ./web/app.js:265     [WEAK WARNING] Duplicate code: lines 265-266
+
+Unused selector (CSS)
+  Reports a CSS class or an element IDs that appears in selectors but is not used in HTML.
+  Note that complete inspection results are available only when running it via Code | Inspect Code or
+  Code | Analyze Code | Run Inspection by Name.
+  Due to performance reasons, style sheet files are not inspected on the fly.
+  Inspection ID: CssUnusedSymbol
+
+  ./web/styles.css:169     [WARNING] Selector insight-pill is never used
+  ./web/styles.css:179     [WARNING] Selector insight-pill is never used
+  ./web/styles.css:179     [WARNING] Selector warn is never used
+  ./web/styles.css:181     [WARNING] Selector insight-pill is never used
+  ./web/styles.css:181     [WARNING] Selector dim is never used
+  ./web/styles.css:197     [WARNING] Selector low is never used
+  ./web/styles.css:259     [WARNING] Selector hotspot-item is never used
+  ./web/styles.css:269     [WARNING] Selector rank is never used
+  ./web/styles.css:270     [WARNING] Selector coord is never used
+  ./web/styles.css:271     [WARNING] Selector sub is never used
+  ./web/styles.css:272     [WARNING] Selector pct is never used
+  ./web/styles.css:294     [WARNING] Selector accent is never used
+  ./web/styles.css:299     [WARNING] Selector sig-card is never used
+  ./web/styles.css:301     [WARNING] Selector sig-meta is never used
+
