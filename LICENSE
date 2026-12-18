@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party data notice
-
-Match data used to build `data/insights.json` comes from the Cloud9 × JetBrains
-Sky's The Limit 2026 GRID starter repository and remains the property of GRID
-eSports GmbH and Riot Games, Inc. It is licensed for hackathon use only and is
-not included in, nor redistributed by, this repository. Aggregated statistics
-in `data/` are derived for the purpose of this hackathon submission.
