@@ -5,6 +5,7 @@
 Utility Lens turns GRID's VALORANT ability supplement into a scouting board a coach can actually read: *which utility, from which agent, lands in which place — on which map and side — and is it a scripted freezetime setup or a reactive mid-round tool?*
 
 Live demo: **https://forlig85.github.io/cloud9-utility-lens/**
+(served from the `gh-pages` branch — `scripts/publish_pages.sh` mirrors `main` there after a change)
 
 ![Utility Lens heatmap](docs/evidence/screenshot-heatmap.png)
 
@@ -75,8 +76,8 @@ Runtime for the Cloud9 subset: about 50 s and ~830 KB of aggregate JSON on a lap
 | Tool | What it did here |
 | --- | --- |
 | **PyCharm 2026.3.2 (All Products Pack)** | Project opened and indexed by the PyCharm backend (`remote-dev-server.sh warmup`, 326 files indexed) — `.idea/` is committed. The Python pipeline and the whole JS/CSS front end were inspected with PyCharm's headless **Code Inspection** (`bin/inspect.sh`), whose findings were fixed and re-run. Reports: `docs/evidence/pycharm-inspection-before-fixes.txt`, `docs/evidence/pycharm-inspection-after-fixes.txt`. |
-| **JetBrains AI / Junie (AI Ultimate)** | AI Ultimate subscription is active on the account used for the build; AI-assisted refactor passes followed the inspection findings (dead code, duplicated selectors, CSS lint) — see `AI_SHOWCASE.md`. |
-| **JetBrains Air CLI** | Installed and verified (`air 3.2.0`, `air status`) on the Linux build host; it fronts agents such as Junie with the same JetBrains AI subscription. |
+| **JetBrains AI Ultimate (subscription)** | Redeemed on the same account (licence `90GDAGIP3L`, to 2027-02-18). JetBrains' AI agents (Junie, Claude Agent, Codex via Air) were **not** used in this build — Air CLI could not complete its OAuth login on the headless build host (see `docs/TOOLING.md`). The development agent was an external AI assistant; its workflow is documented honestly in `AI_SHOWCASE.md`. |
+| **JetBrains Air CLI** | Installed and verified (`air 3.2.0`, `air status`) but **not authenticated** in this environment — reported as such rather than implied. |
 
 Details, versions and honest limitations are in [`docs/TOOLING.md`](docs/TOOLING.md).
 
