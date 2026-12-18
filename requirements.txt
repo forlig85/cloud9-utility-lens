@@ -1,0 +1,3 @@
+# zstandard is only needed on Python 3.13 and older.
+# Python 3.14+ reads .zst through the standard library (compression.zstd).
+zstandard>=0.23
