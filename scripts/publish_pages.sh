@@ -8,20 +8,22 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 SRC="$PWD"
+URL="$(git -C "$SRC" remote get-url origin)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-git clone --quiet --branch gh-pages --single-branch "$SRC" "$TMP/site" 2>/dev/null || {
-  echo "no gh-pages branch yet — creating one" >&2
-  git -C "$TMP" init --quiet site
+if ! git clone --quiet --branch gh-pages --single-branch "$URL" "$TMP/site" 2>/dev/null; then
+  echo "gh-pages branch missing on the remote; creating it" >&2
+  git init --quiet "$TMP/site"
+  git -C "$TMP/site" remote add origin "$URL"
   git -C "$TMP/site" checkout --quiet -b gh-pages
-  git -C "$TMP/site" remote add origin "$(git -C "$SRC" remote get-url origin)"
-}
+fi
 
-rsync -a --delete \
-  --exclude '.git' --exclude '.github' --exclude 'scripts' --exclude 'docs/evidence/*.txt' \
-  --exclude 'requirements.txt' --exclude '.idea' \
-  "$SRC"/ "$TMP/site"/
+# copy the site files only (no pipeline sources or build evidence)
+tar -C "$SRC" -cf - \
+  --exclude='.git' --exclude='.github' --exclude='scripts' \
+  --exclude='docs/evidence/*.txt' --exclude='requirements.txt' --exclude='.idea' . \
+  | tar -C "$TMP/site" -xf -
 
 cd "$TMP/site"
 git add -A
