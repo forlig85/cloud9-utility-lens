@@ -1,0 +1,22 @@
+# GRID hackathon data — never commit it here.
+# Keep the starter clone next to this project and reference it with STL_DATA_DIR.
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+data/cache/
+cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor scratch
+.DS_Store
+Thumbs.db
+*.log

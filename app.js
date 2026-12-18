@@ -422,7 +422,8 @@
       const b = mapBounds(state.map);
       const wx = b.minx + ((agg.top.cx + 0.5) / GRID) * (b.maxx - b.minx);
       const wy = b.miny + ((agg.top.cy + 0.5) / GRID) * (b.maxy - b.miny);
-      pill(`<b>${teamName}</b> sends ${fmtPct(agg.topShare)} of its ${abilityLabel} casts (${agentLabel}, ${sideLabel}) through
+      const what = state.ability === "any" ? "utility casts" : `${abilityLabel} casts`;
+      pill(`<b>${teamName}</b> sends ${fmtPct(agg.topShare)} of its ${what} (${agentLabel}, ${sideLabel}) through
         one cell — grid <b>${agg.top.cx + 1}·${agg.top.cy + 1}</b>, ≈ ${Math.round(wx)}, ${Math.round(wy)} map units.`);
       const preShare = agg.n ? agg.pre / agg.n : 0;
       if (preShare >= 0.5) {
